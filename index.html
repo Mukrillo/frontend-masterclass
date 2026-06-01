@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrontEnd Masterclass - Belajar Dari Nol</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-code-branch logo"></i>
+                <span>FE Masterclass</span>
+            </div>
+            <nav id="curriculum-nav" class="curriculum-nav">
+                <!-- Navigasi level akan di-generate via JS -->
+            </nav>
+            <div class="sidebar-footer">
+                <div class="achievement-mini">
+                    <p>Badges Earned</p>
+                    <div id="badge-preview" class="badge-preview"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="btn-icon">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="current-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="progress-container">
+                        <span id="progress-text">0%</span>
+                        <div class="progress-bar-bg">
+                            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                    <button id="theme-toggle" class="btn-icon" title="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section id="content-display" class="content-display">
+                <!-- Konten dinamis akan masuk di sini -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Playground Modal -->
+    <section id="playground-modal" class="playground-modal hidden">
+        <div class="playground-container">
+            <div class="playground-header">
+                <span><i class="fas fa-terminal"></i> Interactive Playground</span>
+                <button id="close-playground" class="btn-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="playground-grid">
+                <div class="editor-area">
+                    <div class="editor-box">
+                        <label><i class="fab fa-html5"></i> HTML</label>
+                        <textarea id="html-code" spellcheck="false" placeholder="Tulis HTML di sini..."></textarea>
+                    </div>
+                    <div class="editor-box">
+                        <label><i class="fab fa-css3"></i> CSS</label>
+                        <textarea id="css-code" spellcheck="false" placeholder="Tulis CSS di sini..."></textarea>
+                    </div>
+                    <div class="editor-box">
+                        <label><i class="fab fa-js"></i> JavaScript</label>
+                        <textarea id="js-code" spellcheck="false" placeholder="Tulis JS di sini..."></textarea>
+                    </div>
+                    <div class="playground-controls">
+                        <button id="run-btn" class="btn-primary">
+                            <i class="fas fa-play"></i> Jalankan Kode
+                        </button>
+                        <button id="reset-playground" class="btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-area">
+                    <label>Live Preview</label>
+                    <div id="preview-wrapper">
+                        <iframe id="preview-window" sandbox="allow-scripts allow-same-origin"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercise Modal -->
+    <section id="exercise-modal" class="exercise-modal hidden">
+        <div class="exercise-container">
+            <div class="exercise-header">
+                <h2>Latihan</h2>
+                <button id="close-exercise" class="btn-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="exercise-content">
+                <div id="exercise-task"><!-- Task akan di-load di sini --></div>
+                <div class="exercise-editor">
+                    <label>Jawab di sini:</label>
+                    <textarea id="exercise-answer" spellcheck="false"></textarea>
+                </div>
+                <div class="exercise-feedback" id="exercise-feedback"></div>
+                <div class="exercise-actions">
+                    <button id="submit-exercise" class="btn-primary">Submit Jawaban</button>
+                    <button id="hint-exercise" class="btn-secondary">Petunjuk</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/data/curriculum.js"></script>
+    <script src="js/data/achievements.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/playground.js"></script>
+    <script src="js/exercises.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
